@@ -1,0 +1,73 @@
+# Q9-Forge – Regeln fürs Code-Schreiben
+
+Diese Regeln gelten für alle Q9-Forge-Repos und für alle, die Code dafür
+schreiben – Menschen wie KI-Instanzen.
+
+Englische Fassung: [CODING_RULES.md](CODING_RULES.md)
+
+## 1. Datei- und Funktionsköpfe
+
+- Jede Quelldatei beginnt mit einem Kopf im Stil von `dir.c` aus den
+  Q9-Tools: File, Description, Owner (`cla / afoe`), Version, der Hinweis
+  „This file is part of the Q9-Forge repository. See https://github.com/Q9-Forge.“
+- Der Kopf enthält eine **Edition History** als Tabelle: Datum (`JJ-MM-TT`),
+  Version, Beschreibung, Kürzel. Jede Änderung ergänzt eine Zeile und zählt
+  die Version hoch.
+- Jede Funktion hat einen Kopf: Function, Description, Parameter (Typ, Name,
+  Bedeutung), Return.
+- `//`-Kommentare sind erlaubt.
+
+Ein Beispiel steht in der englischen Fassung.
+
+## 2. Sprache
+
+- Code, Kommentare und Köpfe sind **englisch**, kurz und sachlich.
+- Jede README gibt es doppelt: `README.md` (englisch) und `README_de.md`
+  (deutsch); die englische verweist auf die deutsche.
+- Deutsche Texte mit echten Umlauten (ä, ö, ü, ß). Ausnahme: Dateien, die Q9
+  selbst liest.
+
+## 3. Namen und Urheberrecht
+
+- Unser Code darf dem Original **nie gleichen**: nichts abschreiben, keine
+  Bezeichner, Strukturen oder Kommentare wörtlich übernehmen.
+- In Code und Kommentaren heißt das System „Q9-System“. Produkt- und
+  Herstellernamen des Originalsystems, Namen von Analysewerkzeugen und Wörter
+  wie „original“ oder „decompiled“ kommen nicht vor.
+- Dienstnamen im Text: `Q$Name`, Fehlernamen: `QErr$Name`. Im Code:
+  `Q9_SVC_*`, `Q9_IO_*`, `Q9_ERR_*`.
+- Nummern, Offsets und Strukturen bleiben **binär kompatibel**; sie werden mit
+  `_Static_assert` gegen die Schnittstellen-Header geprüft.
+- Rückübersetzung (Disassemblieren, Dekompilieren) vorhandener Binärdateien
+  nur, wenn wir sonst nicht weiterkommen, und nie zitieren.
+
+## 4. Code
+
+- Fehlernummern sind benannte Konstanten mit Kommentar, nie nackte Zahlen.
+- Bauen mit Warnungen als Fehler (`-Wall -Wextra -Werror` oder die
+  Entsprechung des jeweiligen Compilers).
+- x86-Module: keine globalen Variablen (veränderliche Daten nur im statischen
+  Speicher des Moduls), nur verschiebbarer Code; der Build bricht ab, wenn er
+  absolute Relokationen oder GOT-Einträge findet.
+
+## 5. Arbeitsweise
+
+- Jede Arbeit läuft in einem Feature-Branch und kommt per Pull Request rein;
+  Pull Requests werden nicht aufeinander gestapelt.
+- Früh committen und pushen, nach jedem Schritt.
+- Fremde Branches nicht anfassen.
+- Der 68k-Kernel ist vorerst nur zum Lesen.
+
+## 6. Kommentarprüfung vor jedem Pull Request
+
+Kommentare und Texte durchsuchen nach:
+
+- Verweisen auf die Herkunft: „original“, „copied“, „taken from“,
+  „decompiled“, „disassembled“, Namen des Originalsystems, seines Herstellers
+  oder von Analysewerkzeugen, Adressen aus vorhandenen Binärdateien;
+- Unsicherem oder Abwertendem: „hack“, „magic“, „no idea“, „probably works“,
+  „stolen“, „ugly“;
+- deutschen Resten in Code-Kommentaren und Kommentaren, die nicht mehr zum
+  Code passen.
+
+Jeden Treffer vor dem Pull Request beheben.
