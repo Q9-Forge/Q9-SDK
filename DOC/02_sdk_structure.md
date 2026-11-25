@@ -9,14 +9,12 @@ Status: agreed draft; the repositories are not rebuilt yet.
 ```
 Q9SDK/                          root, known through the environment variable Q9SDK
 ├── DOC/                        this manual
-├── SRC/                        all regular sources
-│   ├── KERNEL/                 KERNEL_COMMON/ KERNEL_68K/ KERNEL_X86/
-│   ├── IOMAN/                  IOMAN_COMMON/  IOMAN_68K/  IOMAN_X86/
-│   ├── MANAGER/                file managers: RBF/ SCF/ PIPE/ NULL/
-│   ├── DRIVER/                 drivers by file manager: RBF/QATA/, SCF/16450/ …
-│   ├── QBOOT/                  boot code: QBOOT_COMMON/ QBOOT_68K/ HAL/ DRIVER/
-│   ├── TOOLS/                  Q9 programs for the target
-│   └── QCC/                    compiler
+├── SRC/                        all sources, one directory per repository
+│   ├── Q9-OS/                  kernel/ ioman/ manager/ driver/ include/ …
+│   ├── Q9-QCC/                 compiler and qmake
+│   ├── Q9-Tools/               Q9 programs for the target
+│   ├── Q9-Boot/                QBOOT boot code with HAL
+│   └── Q9-Flux/                emulator
 ├── Q9/                         everything for the target system
 │   ├── DEFS/ SYS/ ETC/ LIB/    common to all CPUs
 │   ├── SRC/                    special sources only (board-specific chips, descriptors)
@@ -43,9 +41,9 @@ Q9SDK/                          root, known through the environment variable Q9S
 4. Compilers (`DEVTOOLS`) and `CMDS_BY` never go into an image.
 5. Ports hold makefiles that build from `SRC/`, plus only board-specific
    code (start-up, tick, clock, QBOOT HAL). Chips usable by many systems
-   (e.g. 16450) belong in `SRC/`; `Q9/SRC/` is for special cases.
-6. QBOOT: universal boot code over a small HAL; CPU part per family, HAL
-   implementation per board in the port; based on the existing `Q9-Boot`.
+   (e.g. 16450) belong in `SRC/Q9-OS/driver/`; `Q9/SRC/` is for special cases.
+6. QBOOT (`SRC/Q9-Boot/`): universal boot code over a small HAL; CPU part
+   per family, HAL implementation per board in the port.
    No QBOOT for x86 yet (GRUB/QEMU).
 
 ## Development systems and qmake
@@ -62,9 +60,12 @@ Microware XCC/CC (68k only) stay local and never enter the repository.
 
 ## Repositories
 
-`Q9SDK/` with `DOC/` = umbrella repository `Q9-SDK`; `SRC/` = `Q9-OS`,
-`SRC/QCC/` = `Q9-QCC`, `SRC/TOOLS/` = `Q9-Tools`, `SRC/QBOOT/` = from
-`Q9-Boot`. The umbrella records which states fit together; users later get
+The umbrella repository `Q9-SDK` holds `DOC/`, `Q9/`, `DEVTOOLS/` and
+`SRC/`. Every repository gets its own directory under `SRC/`, named like
+the repository (`Q9-OS`, `Q9-QCC`, `Q9-Tools`, `Q9-Boot`, `Q9-Flux`); no
+repository lies inside another, and the directories are empty in the
+umbrella. More repositories (e.g. a later `Q9-Driver`) are added the same
+way. The umbrella records which states fit together; users later get
 a ready SDK package per development system.
 
 ## Open

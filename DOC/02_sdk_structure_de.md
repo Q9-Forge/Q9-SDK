@@ -25,16 +25,13 @@ Werkzeuge finden alles, was sie brauchen, über die Umgebungsvariable
 ```
 Q9SDK/
 ├── DOC/                        dieses Handbuch
-├── SRC/                        alle normalen Quellen
-│   ├── KERNEL/                 KERNEL_COMMON/  KERNEL_68K/  KERNEL_X86/
-│   ├── IOMAN/                  IOMAN_COMMON/   IOMAN_68K/   IOMAN_X86/
-│   ├── MANAGER/                Dateimanager: RBF/  SCF/  PIPE/  NULL/ …
-│   ├── DRIVER/                 Treiber, nach Dateimanager geordnet
-│   │   ├── RBF/                z. B. QATA/ (ATA/CompactFlash)
-│   │   └── SCF/                z. B. 16450/, 68681/
-│   ├── QBOOT/                  Bootcode (siehe 2.6)
-│   ├── TOOLS/                  Q9-Programme für das Zielsystem
-│   └── QCC/                    Compiler
+├── SRC/                        alle Quellen, je Repo ein Ordner (siehe 2.8)
+│   ├── Q9-OS/                  kernel/ ioman/ manager/ driver/ include/ …
+│   │                           (kernel_68k, kernel_x86 …; driver/rbf/qata …)
+│   ├── Q9-QCC/                 Compiler und qmake
+│   ├── Q9-Tools/               Q9-Programme für das Zielsystem
+│   ├── Q9-Boot/                QBOOT, Bootcode (siehe 2.6)
+│   └── Q9-Flux/                Emulator
 ├── Q9/                         alles für das Zielsystem
 │   ├── DEFS/  SYS/  ETC/  LIB/ gemeinsam für alle CPUs
 │   ├── SRC/                    nur Spezielles (siehe 2.5)
@@ -105,10 +102,11 @@ Init-Modul, Deskriptoren für RBF und SCF. Eigener Code steht nur dort, wo
 er wirklich nur dieses Board betrifft: Startcode, Takt, Uhr und die
 Board-Seite von QBOOT.
 
-`Q9/SRC/` nimmt Spezielles auf, das nicht ins allgemeine `SRC/` gehört,
+`Q9/SRC/` nimmt Spezielles auf, das nicht in die allgemeinen Quellen gehört,
 etwa einen UART mit zusätzlich zu programmierendem Baudratengenerator oder
 besondere Deskriptoren für ein bestimmtes Gerät. Ein Baustein, den viele
-Systeme benutzen können (z. B. ein 16450), gehört nach `SRC/`.
+Systeme benutzen können (z. B. ein 16450), gehört zu den allgemeinen
+Treibern in `SRC/Q9-OS/driver/`.
 
 ## 2.6 QBOOT
 
@@ -120,15 +118,10 @@ Der Bootcode ist universell und spricht die Hardware nur über eine kleine
 HAL an. Je Prozessorfamilie gibt es einen CPU-Teil; die HAL-Umsetzung für
 ein Board liegt in dessen Port.
 
-```
-SRC/QBOOT/
-├── QBOOT_COMMON/       universeller Bootcode
-├── QBOOT_68K/          CPU-Teil 68k
-├── HAL/                Schnittstelle (qboot_hal.h)
-└── DRIVER/             einfache Boot-Treiber ohne Interrupts
-```
-
-Grundlage ist der vorhandene QBOOT aus dem Repo `Q9-Boot`. Für x86 ist
+Grundlage ist der vorhandene QBOOT im Repo `Q9-Boot` (`SRC/Q9-Boot/`), der
+schon eine HAL hat (`qboot_hal.h`), aber noch am Anfang steht. Geplante
+Gliederung: universeller Teil, CPU-Teil je Familie, HAL-Schnittstelle und
+einfache Boot-Treiber ohne Interrupts. Für x86 ist
 QBOOT zurückgestellt; dort startet ein vorhandener Lader (GRUB, QEMU).
 
 ## 2.7 Entwicklungssysteme
@@ -164,16 +157,22 @@ nur lokal; ihre Ergebnisse kommen weder ins Repo noch in diesen Baum.
 
 ## 2.8 Repos
 
-Jeder Teilbaum ist ein eigenes Repo; das Dach-Repo `Q9-SDK` hält sie
-zusammen.
+Das Dach-Repo `Q9-SDK` enthält `DOC/`, `Q9/`, `DEVTOOLS/` und `SRC/`.
+Unter `SRC/` bekommt jedes Repo einen Ordner mit seinem Namen; kein Repo
+liegt in einem anderen. Die Ordner sind im Dach-Repo leer und werden beim
+Einrichten gefüllt.
 
 | Ort im SDK | Repo |
 |---|---|
-| `Q9SDK/` mit `DOC/` | `Q9-SDK` (Dach-Repo) |
-| `SRC/` | `Q9-OS` |
-| `SRC/QCC/` | `Q9-QCC` |
-| `SRC/TOOLS/` | `Q9-Tools` |
-| `SRC/QBOOT/` | aus `Q9-Boot` |
+| `Q9SDK/` mit `DOC/`, `Q9/`, `DEVTOOLS/` | `Q9-SDK` (Dach-Repo) |
+| `SRC/Q9-OS/` | `Q9-OS` |
+| `SRC/Q9-QCC/` | `Q9-QCC` |
+| `SRC/Q9-Tools/` | `Q9-Tools` |
+| `SRC/Q9-Boot/` | `Q9-Boot` |
+| `SRC/Q9-Flux/` | `Q9-Flux` |
+
+Weitere Repos kommen als weiterer Ordner dazu, zum Beispiel später ein
+eigenes `Q9-Driver`, das aus `Q9-OS/driver` herausgelöst wird.
 
 Das Dach-Repo merkt sich, welche Stände der Teil-Repos zusammenpassen.
 Anwender bekommen später ein fertiges SDK-Paket je Entwicklungssystem und
