@@ -43,7 +43,11 @@ Ein Beispiel steht in der englischen Fassung.
 
 ## 4. Code
 
-- Fehlernummern sind benannte Konstanten mit Kommentar, nie nackte Zahlen.
+- Keine magischen Zahlen: Fehlernummern, Statuscodes, Registerwerte, Offsets und Größen
+  sind benannte Konstanten mit Kommentar oder Strukturfelder. Nackte Zahlen sind in Ordnung
+  beim Zerlegen von Bits (`& 0xFF`, `>> 8`), beim Zählen und in Umsetzungstabellen mit
+  kommentierten Zeilen.
+- Offsets in Datensätze sind Namen oder Strukturfelder, nie `ptr + 0x14`.
 - Bauen mit Warnungen als Fehler (`-Wall -Wextra -Werror` oder die
   Entsprechung des jeweiligen Compilers).
 - x86-Module: keine globalen Variablen (veränderliche Daten nur im statischen
