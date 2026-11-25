@@ -1,0 +1,11 @@
+# Q9 Manual
+
+Manual of the Q9 system and its SDK. Each chapter has a compact English
+version and a detailed German one (`_de`).
+
+| Chapter | English | Deutsch |
+|---|---|---|
+| 1 Overview | to follow | folgt |
+| 2 SDK structure | [02_sdk_structure.md](02_sdk_structure.md) | [02_sdk_structure_de.md](02_sdk_structure_de.md) |
+| 3 Building (qmake) | to follow | folgt |
+| 4 Interfaces kernel – I/O manager – file managers | to follow (draft in `Q9-OS/ioman/docs`) | folgt |
