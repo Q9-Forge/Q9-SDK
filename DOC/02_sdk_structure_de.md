@@ -74,7 +74,9 @@ gibt es zweimal: gemeinsam für alle CPUs und je Prozessorfamilie.
 | `LIB` | Bibliotheken; im gemeinsamen Teil auch Dateien, die Anwendungen dort ablegen | `/dd/LIB` |
 | `ETC` | Netzwerk-Konfiguration | `/dd/ETC` |
 
-`DEFS`, `LIB` und `qmake.conf` braucht nur ein Entwicklungs-Image.
+Es gibt ein Image-Profil: Jedes Image enthält alle diese Verzeichnisse und
+zusätzlich die Q9-Werkzeuge aus `DEVTOOLS/Q9_<CPU>` (QCC, qmake …), so dass
+auf jedem Q9-System nativ übersetzt werden kann.
 
 ## 2.4 Regeln
 
@@ -88,8 +90,12 @@ gibt es zweimal: gemeinsam für alle CPUs und je Prozessorfamilie.
 3. **Image-Bau führt zusammen.** Gemeinsamer Ordner plus CPU-Ordner
    ergibt das Zielverzeichnis, zum Beispiel `/dd/DEFS` = `Q9/DEFS` +
    `Q9/<CPU>/DEFS`. Ein doppelter Name bricht den Bau mit einer Meldung ab.
-4. **Compiler nie ins Image.** Werkzeuge aus `DEVTOOLS` und die Ordner
-   `CMDS_BY` gelangen nie in ein Image.
+4. **Nicht ins Image** kommen die Ordner `CMDS_BY`, die Werkzeuge der
+   Entwicklungsrechner (`DEVTOOLS/` außer `Q9_<CPU>`) und Ergebnisse
+   fremder Compiler (Microware XCC und CC).
+5. **Getrennte Ablage:** `Q9/<CPU>/CMDS` enthält die Programme des
+   Systems (`dir`, `shell` …), `DEVTOOLS/Q9_<CPU>/CMDS` die
+   Entwicklungswerkzeuge (`qcc`, `qmake` …). Der Image-Bau übernimmt beide.
 
 ## 2.5 Ports
 
@@ -174,15 +180,17 @@ Einrichten gefüllt.
 Weitere Repos kommen als weiterer Ordner dazu, zum Beispiel später ein
 eigenes `Q9-Driver`, das aus `Q9-OS/driver` herausgelöst wird.
 
-Das Dach-Repo merkt sich, welche Stände der Teil-Repos zusammenpassen.
-Anwender bekommen später ein fertiges SDK-Paket je Entwicklungssystem und
-müssen nichts zusammensetzen.
+Die Teil-Repos sind Untermodule des Dach-Repos; jeder Commit des
+Dach-Repos hält damit eine genaue Kombination ihrer Stände fest. Ein
+abgestimmter Stand bekommt einen Tag und wird ein GitHub-Release.
+
+Ins Repo kommen Quellen, die Ziel-Dateien unter `Q9/` und die Rezepte für
+Images. `DEVTOOLS/` entsteht beim Bauen. Fertige Images und SDK-Pakete je
+Entwicklungssystem hängen am Release; Anwender müssen nichts
+zusammensetzen.
 
 ## 2.9 Offene Punkte
 
-- Wie die Teil-Repos eingehängt werden (Untermodule oder Skript) und wie
-  `Q9/` und `DEVTOOLS/` entstehen (eingecheckt oder beim Bauen erzeugt).
-- Image-Profile „Laufzeit“ und „Entwicklung“.
 - `Q9/<CPU>/SYS`: nötig oder nicht.
 - qmake: Suchregel auf `Q9/SYS/qmake.conf` umstellen, Buchstabe `P`
   eintragen.

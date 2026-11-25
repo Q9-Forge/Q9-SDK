@@ -37,8 +37,12 @@ Q9SDK/                          root, known through the environment variable Q9S
    that must not be included with it.
 3. The image build merges common + CPU directory into `/dd/CMDS`,
    `/dd/SYS`, `/dd/DEFS`, `/dd/LIB`, `/dd/ETC`; a duplicate name stops it.
-   DEFS, LIB and `qmake.conf` go into development images only.
-4. Compilers (`DEVTOOLS`) and `CMDS_BY` never go into an image.
+   One image profile: every image also gets the Q9 tools from
+   `DEVTOOLS/Q9_<CPU>` (QCC, qmake …).
+4. Never in an image: `CMDS_BY`, host tools (`DEVTOOLS/` except
+   `Q9_<CPU>`), output of foreign compilers (Microware XCC/CC).
+   `Q9/<CPU>/CMDS` holds system programs, `DEVTOOLS/Q9_<CPU>/CMDS` the
+   development tools.
 5. Ports hold makefiles that build from `SRC/`, plus only board-specific
    code (start-up, tick, clock, QBOOT HAL). Chips usable by many systems
    (e.g. 16450) belong in `SRC/Q9-OS/driver/`; `Q9/SRC/` is for special cases.
@@ -65,12 +69,13 @@ The umbrella repository `Q9-SDK` holds `DOC/`, `Q9/`, `DEVTOOLS/` and
 the repository (`Q9-OS`, `Q9-QCC`, `Q9-Tools`, `Q9-Boot`, `Q9-Flux`); no
 repository lies inside another, and the directories are empty in the
 umbrella. More repositories (e.g. a later `Q9-Driver`) are added the same
-way. The umbrella records which states fit together; users later get
-a ready SDK package per development system.
+way. The repositories are submodules, so every umbrella commit pins an
+exact combination; an agreed state gets a tag and a GitHub release.
+Committed: sources, `Q9/` target files, image recipes. Built: `DEVTOOLS/`.
+Images and SDK packages per development system are release assets.
 
 ## Open
 
-Submodules or script; whether `Q9/` and `DEVTOOLS/` are committed or
-built; image profiles; need for `Q9/<CPU>/SYS`; qmake search rule and
+Need for `Q9/<CPU>/SYS`; qmake search rule and
 letter `P`; move interface headers to `Q9/<CPU>/DEFS` without the `_x86`
 suffix.
