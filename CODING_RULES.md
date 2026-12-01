@@ -67,7 +67,11 @@ Example:
 
 ## 4. Code
 
-- Error numbers are named constants with a comment, never bare numbers.
+- No magic numbers: error numbers, status codes, register values, offsets and sizes are
+  named constants with a comment, or fields of a structure. Plain numbers are fine for bit
+  splitting (`& 0xFF`, `>> 8`), for counting and in translation tables whose rows are
+  commented.
+- Offsets into records are names or structure fields, never `ptr + 0x14`.
 - Build with all warnings as errors (`-Wall -Wextra -Werror` or the
   equivalent of the compiler used).
 - x86 modules: no global variables (all mutable state lives in the static
