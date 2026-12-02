@@ -111,17 +111,11 @@ q9env_main() {
             return $? ;;
     esac
 
-    # PATH: the tools of this system, and the older output folders while they still exist.
-    for q9env_dir in "$Q9SDK/DEVTOOLS/$Q9_HOSTDIR/BIN" \
-                     "$Q9SDK/macOS/ARM64/CMDS" "$Q9SDK/macOS/x86_64/CMDS" "$Q9SDK/Linux/CMDS"; do
-        case "$q9env_dir" in
-            */macOS/ARM64/CMDS)  [ "$Q9_HOST" = A ] || continue ;;
-            */macOS/x86_64/CMDS) [ "$Q9_HOST" = I ] || continue ;;
-            */Linux/CMDS)        [ "$Q9_HOST" = L ] || continue ;;
-        esac
-        [ -d "$q9env_dir" ] || continue
+    # PATH: the tools of this system.
+    q9env_dir="$Q9SDK/DEVTOOLS/$Q9_HOSTDIR/BIN"
+    if [ -d "$q9env_dir" ]; then
         case ":$PATH:" in *":$q9env_dir:"*) ;; *) PATH="$q9env_dir:$PATH" ;; esac
-    done
+    fi
     export PATH
 
     # Settings of this machine.

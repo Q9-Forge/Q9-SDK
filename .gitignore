@@ -1,0 +1,6 @@
+# DEVTOOLS is built: only the README files of its folders are committed.
+/DEVTOOLS/*/*
+!/DEVTOOLS/*/README.md
+
+# Local editor and system files
+.DS_Store

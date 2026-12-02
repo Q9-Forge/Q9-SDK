@@ -63,11 +63,10 @@ if ($List) {
     return
 }
 
-# PATH: the tools of this system, and the older output folder while it still exists.
-foreach ($dir in @((Join-Path $sdk 'DEVTOOLS\WINDOWS_X86_64\BIN'), (Join-Path $sdk 'Windows\CMDS'))) {
-    if ((Test-Path $dir) -and (($env:PATH -split ';') -notcontains $dir)) {
-        $env:PATH = "$dir;$env:PATH"
-    }
+# PATH: the tools of this system.
+$bin = Join-Path $sdk 'DEVTOOLS\WINDOWS_X86_64\BIN'
+if ((Test-Path $bin) -and (($env:PATH -split ';') -notcontains $bin)) {
+    $env:PATH = "$bin;$env:PATH"
 }
 
 # Settings of this machine.
