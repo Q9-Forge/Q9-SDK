@@ -6,7 +6,7 @@
 #              moved. Nobody has to bump the SDK by hand after a merge in Q9-OS, Q9-QCC, Q9-Tools
 #              or Q9-Flux.
 # Owner:       afoe / cla
-# Version:     0.10
+# Version:     0.11
 #
 # This file is part of the Q9-Forge repository. See https://github.com/Q9-Forge.
 #
@@ -15,6 +15,7 @@
 # Date    | Ver.| Description                                                              | By
 #---------+-----+--------------------------------------------------------------------------+------
 # 26-12-02| 0.10| Initial version                                                          | cla
+# 26-12-02| 0.11| Check out without recursion (third-party submodules of Q9-Flux)          | cla
 #---------+-----+--------------------------------------------------------------------------+------
 name: Update SRC submodules
 
@@ -36,9 +37,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
           fetch-depth: 1
 
+      # Only the repositories under SRC/, not their own third-party submodules
+      # (Q9-Flux brings two QEMU trees and tvision).
       - name: Move the submodules to the latest main
         run: git submodule update --init --remote
 

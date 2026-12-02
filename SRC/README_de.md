@@ -18,16 +18,19 @@ git-Submodul eingebunden.
 Einmal beim Klonen (der lokale Ordner heißt `Q9SDK`):
 
 ```sh
-git clone --recurse-submodules git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
+git clone git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
 cd Q9SDK
+git submodule update --init
 git config submodule.recurse true
 git config fetch.recurseSubmodules on-demand
 ```
 
 Danach bringen `git pull` und `git checkout` in `Q9SDK` die Untermodule auf den
-festgehaltenen Stand; ein `git submodule`-Befehl ist nicht nötig. Ein
-vorhandener Klon ohne Untermodule holt sie einmal mit
-`git submodule update --init`.
+festgehaltenen Stand; ein `git submodule`-Befehl ist nicht nötig.
+`git submodule update --init` holt bewusst nur die vier Repos, nicht deren
+eigene Fremd-Untermodule (Q9-Flux: zweimal QEMU, tvision); eines davon nur bei
+Bedarf holen, z. B.
+`git -C SRC/Q9-Flux submodule update --init Q9-Flux-68k/third_party/tvision`.
 
 ## In einem Untermodul arbeiten
 
