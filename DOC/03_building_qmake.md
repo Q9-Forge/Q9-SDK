@@ -50,8 +50,13 @@ Instead of repeating all values per section, the configuration is composed:
 (`[target: QCC * *]` compiler, `[target: * Q9 68K]` platform,
 `[target: MWCC Q9 68K]` pair); the most specific wins, equally specific
 conflicts are an error. Only valid combinations or those with special needs are
-written down. The three-letter names remain as short names. Not implemented:
-qmake must learn composition, wildcards and the validity check.
+written down. The three-letter names remain as short names. Implemented in qmake 0.21
+(Q9-QCC): the letters pick host, compiler and target from `[letters: system]` and
+`[letters: compiler]`, qmake loads the matching `[host: OS CPU]` and
+`[target: COMPILER OS CPU]` blocks from general to specific, and a section named like the
+configuration (`[AQQ]`) still takes precedence. `qmake -P NAME --dump-config` prints the
+resulting values. `toolchains/qmake.blocks.conf` (Q9-QCC) holds 20 of the 23 configurations as
+blocks with the same values as `qmake.conf`; `Q9/SYS/qmake.conf` stays the explicit file for now.
 
 ## Environment (draft)
 
