@@ -118,35 +118,56 @@ ausgewerteten Werte. Die Datei `toolchains/qmake.blocks.conf` in Q9-QCC enthält
 weichen nur in den Host-Flags ab, die sie nicht benutzen. Noch **nicht** umgestellt:
 `Q9/SYS/qmake.conf` bleibt vorerst die ausdrückliche Fassung.
 
-## 3.4 Umgebung (Entwurf)
+## 3.4 Umgebung einrichten
 
-Ein Script `q9env.sh` (macOS, Linux) und eine Entsprechung für Windows im
-SDK-Wurzelverzeichnis setzt die Umgebung für die jeweilige Shell:
+Das Script `q9env.sh` (macOS und Linux) und `q9env.ps1` (Windows PowerShell) im
+Wurzelverzeichnis des SDK richtet die Umgebung der aktuellen Shell ein. Es ist besser
+als eine feste Einstellung im System: Mehrere SDK-Stände lassen sich nebeneinander
+nutzen, und es braucht keine Administratorrechte.
 
-- `Q9SDK` aus dem Ort des Scripts,
-- `PATH` um `DEVTOOLS/<System>/BIN`,
-- `Q9_HOST` (Buchstabe aus der Tabelle oben, aus `uname` ermittelt) und
-  `Q9_HOSTDIR` (zum Beispiel `MACOS_ARM64`).
+```
+. ./q9env.sh            # setzt Q9SDK, PATH, Q9_HOST, Q9_HOSTDIR
+. ./q9env.sh AQQ        # zusätzlich Q9_CONFIG=AQQ (der erste Buchstabe muss zum Host passen)
+. ./q9env.sh --list     # Konfigurationen aus Q9/SYS/qmake.conf, die auf diesem Rechner starten
+.\q9env.ps1 -Config WQQ # unter Windows
+```
 
-Ein Aufruf mit Konfigurationsnamen (`q9env.sh AQQ`) setzt zusätzlich
-`Q9_CONFIG`; der erste Buchstabe muss zum erkannten Host passen. Ein Script wird
-einer festen Einstellung im System vorgezogen, weil es mehrere SDK-Stände
-nebeneinander erlaubt und keine Administratorrechte braucht.
+- `Q9SDK` ergibt sich aus dem Ort des Scripts, nicht aus einer festen Angabe.
+- Das Script erkennt den Rechner mit `uname`: macOS ARM64 `A`, macOS Intel `I`, Linux
+  x86_64 `L`, Linux ARM64 `R`, Linux 32 Bit `H`, Windows `W`. Daraus entstehen `Q9_HOST`
+  (der Buchstabe) und `Q9_HOSTDIR` (zum Beispiel `MACOS_ARM64`).
+- Der `PATH` bekommt `DEVTOOLS/<System>/BIN`, solange der ältere Ausgabeordner
+  (`macOS/ARM64/CMDS` usw.) noch benutzt wird, auch diesen.
+- Die zweiten und dritten Buchstaben (Compiler und Ziel) kann ein Script nicht erraten; sie
+  kommen mit der Konfiguration (`q9env.sh AQQ`).
+- Werte, die nur zu einer Maschine gehören, stehen in `~/.config/q9/env.sh` (Windows:
+  `%USERPROFILE%\.config\q9\env.ps1`). Die Datei liegt in keinem Repo; `Q9_LOCAL_ENV`
+  wählt eine andere. Typische Einträge sind `EXT_CC`, `EXT_DEFS`, `EXT_LIBS`, `EXT_ROOT`,
+  `EXT_DRIVE`, `WINE` und `WINEPREFIX` (siehe 3.5).
 
+Tests: `tests/q9env_test.sh` (bash und, wenn vorhanden, zsh).
 
 ## 3.5 Cross-Compiler: Wine und Umgebung
 
-Der Cross-Compiler (`X`) ist ein Windows-Programm. Ob es direkt oder über Wine
-läuft, entscheidet die Konfiguration, nicht der Aufrufer: Jedes Profil setzt ein
-Vorsatz-Kommando `WINE_RUN` vor den Aufruf (`arch -x86_64 wine` auf macOS ARM64,
-`wine` auf Linux, leer auf Windows). Das Programm selbst und seine Verzeichnisse
-kommen aus der Umgebung der Maschine: `EXT_CC` (Programm), `EXT_DEFS` und
-`EXT_LIBS`. Im Repo stehen damit keine Pfade einer bestimmten Maschine.
+Der Cross-Compiler (`X`) ist ein Windows-Programm. Das Script `q9xcc` (Q9-QCC, `tools/`)
+startet es unter macOS und Linux über Wine und wandelt die Pfade um; unter Windows läuft
+das Programm direkt. `qmake.conf` ruft es für `AXQ` und `LXQ` als `TARGET_CC` auf, `WXQ`
+ruft das Programm ohne Script auf.
 
-Wine erwartet für Argumente Windows-Pfade. Das kann qmake nicht selbst
-umschreiben; ein kleines Wrapper-Script soll das übernehmen. Heute geben die
-Variablen in `tools/target_env.sh` von Q9-QCC (`Q9_REF_WINE`,
-`Q9_REF_WINEPREFIX`, `Q9_REF_ARCH`, `Q9_REF_DRIVE`) die Vorlage.
+`q9xcc` geht so vor:
 
-**Offen:** Das Wrapper-Script ist noch nicht geschrieben. `q9env.sh` soll `EXT_CC`,
-`EXT_DEFS` und `EXT_LIBS` aus einer lokalen Datei setzen.
+- Es startet `wine cmd /c "set PATH=<Ordner des Programms>;%PATH% && programm argumente"`.
+  Der Compiler startet seine Hilfsprogramme über den Namen und findet sie nur, wenn sein
+  Ordner im `PATH` steht.
+- Ein absoluter Unix-Pfad unter `EXT_ROOT` wird `<EXT_DRIVE>:\...` (zum Beispiel
+  `M:\...`), jeder andere absolute Pfad `Z:\...`, ein relativer Pfad bekommt Backslashes.
+  Bei `-option=pfad` wird nur der Pfadteil umgewandelt. Ein Laufwerksbuchstabe mit kurzem
+  Pfad hält die Kommandozeilen unter der Längengrenze, die der Compiler beim Start seiner
+  Hilfsprogramme hat.
+- Auf macOS ARM64 steht `arch -x86_64` vor Wine.
+
+Die Orte stehen in der lokalen Datei (3.4): `EXT_CC` (das Programm, als Unix-Pfad),
+`EXT_DEFS` und `EXT_LIBS` (Definitions- und Bibliotheksordner), `EXT_ROOT` und
+`EXT_DRIVE` (Baum und Wine-Laufwerk), `WINE` und `WINEPREFIX`. Variablen, die das Programm
+selbst braucht, gehören ebenfalls dorthin. Mit `Q9XCC_DRYRUN=1` zeigt `q9xcc` den
+Aufruf, ohne ihn auszuführen; `tools/q9xcc_test.sh` prüft ihn so.
