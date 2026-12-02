@@ -136,8 +136,8 @@ nutzen, und es braucht keine Administratorrechte.
 - Das Script erkennt den Rechner mit `uname`: macOS ARM64 `A`, macOS Intel `I`, Linux
   x86_64 `L`, Linux ARM64 `R`, Linux 32 Bit `H`, Windows `W`. Daraus entstehen `Q9_HOST`
   (der Buchstabe) und `Q9_HOSTDIR` (zum Beispiel `MACOS_ARM64`).
-- Der `PATH` bekommt `DEVTOOLS/<System>/BIN`, solange der ältere Ausgabeordner
-  (`macOS/ARM64/CMDS` usw.) noch benutzt wird, auch diesen.
+- Der `PATH` bekommt `DEVTOOLS/<System>/BIN`; dort legt `qmake` die Programme ab, die
+  auf diesem Rechner laufen (`HOST_OUTPUT_DIR`).
 - Die zweiten und dritten Buchstaben (Compiler und Ziel) kann ein Script nicht erraten; sie
   kommen mit der Konfiguration (`q9env.sh AQQ`).
 - Werte, die nur zu einer Maschine gehören, stehen in `~/.config/q9/env.sh` (Windows:

@@ -73,8 +73,8 @@ administrator rights are needed.
 
 `Q9SDK` comes from the place of the script. The system is detected with `uname` (macOS ARM64
 `A`, macOS Intel `I`, Linux x86_64 `L`, Linux ARM64 `R`, Linux 32 bit `H`, Windows `W`) and gives
-`Q9_HOST` and `Q9_HOSTDIR`. `PATH` gets `DEVTOOLS/<system>/BIN` (and the older output folder
-while it is still used). Compiler and target letters cannot be detected; they come with the
+`Q9_HOST` and `Q9_HOSTDIR`. `PATH` gets `DEVTOOLS/<system>/BIN`, where `qmake` puts the
+programs that run on this machine (`HOST_OUTPUT_DIR`). Compiler and target letters cannot be detected; they come with the
 configuration. Settings of one machine live in `~/.config/q9/env.sh` (Windows:
 `%USERPROFILE%\.config\q9\env.ps1`, not in any repository; `Q9_LOCAL_ENV` selects another
 file). Test: `tests/q9env_test.sh`.
