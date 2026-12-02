@@ -71,6 +71,12 @@ repository lies inside another, and the directories are empty in the
 umbrella. More repositories (e.g. a later `Q9-Driver`) are added the same
 way. The repositories are submodules, so every umbrella commit pins an
 exact combination; an agreed state gets a tag and a GitHub release.
+`Q9-OS`, `Q9-QCC`, `Q9-Tools` and `Q9-Flux` are set up; they follow `main`
+of their repositories: the workflow `.github/workflows/update-submodules.yml`
+moves them every hour (or on demand) and commits only when one moved. Set up
+once with `git clone --recurse-submodules` and
+`git config submodule.recurse true`; after that `git pull` and `git checkout`
+take the submodules along (see `SRC/README.md`).
 Committed: sources, `Q9/` target files, image recipes. Built: `DEVTOOLS/`.
 Images and SDK packages per development system are release assets.
 

@@ -1,0 +1,16 @@
+[submodule "SRC/Q9-OS"]
+	path = SRC/Q9-OS
+	url = ../Q9-OS.git
+	branch = main
+[submodule "SRC/Q9-QCC"]
+	path = SRC/Q9-QCC
+	url = ../Q9-QCC.git
+	branch = main
+[submodule "SRC/Q9-Tools"]
+	path = SRC/Q9-Tools
+	url = ../Q9-Tools.git
+	branch = main
+[submodule "SRC/Q9-Flux"]
+	path = SRC/Q9-Flux
+	url = ../Q9-Flux.git
+	branch = main
