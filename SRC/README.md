@@ -18,15 +18,19 @@ included as a git submodule.
 Once, when cloning (the local directory is called `Q9SDK`):
 
 ```sh
-git clone --recurse-submodules git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
+git clone git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
 cd Q9SDK
+git submodule update --init
 git config submodule.recurse true
 git config fetch.recurseSubmodules on-demand
 ```
 
 After that `git pull` and `git checkout` in `Q9SDK` bring the submodules to
-the recorded state; no `git submodule` command is needed. An existing clone
-without the submodules gets them once with `git submodule update --init`.
+the recorded state; no `git submodule` command is needed.
+`git submodule update --init` deliberately takes only the four repositories,
+not their own third-party submodules (Q9-Flux: two QEMU trees, tvision); fetch
+one of those only where it is needed, e.g.
+`git -C SRC/Q9-Flux submodule update --init Q9-Flux-68k/third_party/tvision`.
 
 ## Working in a submodule
 

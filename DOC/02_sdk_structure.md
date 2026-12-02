@@ -74,7 +74,7 @@ exact combination; an agreed state gets a tag and a GitHub release.
 `Q9-OS`, `Q9-QCC`, `Q9-Tools` and `Q9-Flux` are set up; they follow `main`
 of their repositories: the workflow `.github/workflows/update-submodules.yml`
 moves them every hour (or on demand) and commits only when one moved. Set up
-once with `git clone --recurse-submodules` and
+once with `git clone`, `git submodule update --init` and
 `git config submodule.recurse true`; after that `git pull` and `git checkout`
 take the submodules along (see `SRC/README.md`).
 Committed: sources, `Q9/` target files, image recipes. Built: `DEVTOOLS/`.
