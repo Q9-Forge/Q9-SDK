@@ -1,0 +1,59 @@
+#-------------------------------------------------------------------------------------------------
+# File:        update-submodules.yml
+#
+# Description: Keep the submodules under SRC/ at the latest main of their repositories. Runs every
+#              hour and on demand (Actions tab, "Run workflow"); commits only when a submodule
+#              moved. Nobody has to bump the SDK by hand after a merge in Q9-OS, Q9-QCC, Q9-Tools
+#              or Q9-Flux.
+# Owner:       afoe / cla
+# Version:     0.10
+#
+# This file is part of the Q9-Forge repository. See https://github.com/Q9-Forge.
+#
+# Edition History
+#---------+-----+--------------------------------------------------------------------------+------
+# Date    | Ver.| Description                                                              | By
+#---------+-----+--------------------------------------------------------------------------+------
+# 26-12-02| 0.10| Initial version                                                          | cla
+#---------+-----+--------------------------------------------------------------------------+------
+name: Update SRC submodules
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-submodules
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 1
+
+      - name: Move the submodules to the latest main
+        run: git submodule update --init --remote
+
+      - name: Commit and push if anything moved
+        run: |
+          if git diff --quiet; then
+            echo "All submodules are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "SRC: submodules at the latest main"
+            echo
+            git submodule status | sed 's/^[ +-]//' | awk '{ print "- " $2 ": " substr($1, 1, 7) }'
+          } > /tmp/msg
+          git commit -a -F /tmp/msg
+          git push

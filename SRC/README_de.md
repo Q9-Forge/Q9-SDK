@@ -1,0 +1,46 @@
+# SRC
+
+Englische Hauptfassung: [README.md](README.md)
+
+Quellen des Q9-Systems. Jeder Ordner darunter ist ein eigenes Repo und als
+git-Submodul eingebunden.
+
+| Ordner | Repo | Inhalt |
+|---|---|---|
+| `Q9-OS/` | `Q9-Forge/Q9-OS` | Kernel, I/O-Manager, Dateimanager, Treiber, Schnittstellen-Header |
+| `Q9-QCC/` | `Q9-Forge/Q9-QCC` | C-Compiler und qmake |
+| `Q9-Tools/` | `Q9-Forge/Q9-Tools` | Q9-Programme für das Zielsystem |
+| `Q9-Flux/` | `Q9-Forge/Q9-Flux` | Emulator (wird nach `DEVTOOLS/` gebaut) |
+| `Q9-Boot/` | `Q9-Forge/Q9-Boot` | QBOOT-Bootcode mit HAL (noch nicht eingebunden, das Repo ist privat) |
+
+## Einrichten
+
+Einmal beim Klonen (der lokale Ordner heißt `Q9SDK`):
+
+```sh
+git clone --recurse-submodules git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
+cd Q9SDK
+git config submodule.recurse true
+git config fetch.recurseSubmodules on-demand
+```
+
+Danach bringen `git pull` und `git checkout` in `Q9SDK` die Untermodule auf den
+festgehaltenen Stand; ein `git submodule`-Befehl ist nicht nötig. Ein
+vorhandener Klon ohne Untermodule holt sie einmal mit
+`git submodule update --init`.
+
+## In einem Untermodul arbeiten
+
+`SRC/Q9-OS` und die anderen sind normale Repos: Zweig anlegen, committen,
+pushen und den Pull Request dort öffnen wie bisher. Das Untermodul steht auf
+einem Commit, nicht auf einem Zweig; deshalb zuerst `git switch main` (oder
+einen neuen Zweig anlegen).
+Ein `git pull` in `Q9SDK` setzt die Untermodule wieder auf den festgehaltenen
+Commit; Arbeit in einem Untermodul deshalb vorher committen und pushen.
+
+## Aktualisierung
+
+Der Workflow `.github/workflows/update-submodules.yml` zieht jedes Untermodul
+stündlich auf das neueste `main` seines Repos nach und committet den neuen
+Stand ins `Q9-SDK`; im Reiter „Actions“ lässt er sich auch von Hand starten
+(„Run workflow“). Nach einem Merge muss niemand das SDK nachziehen.

@@ -184,6 +184,13 @@ Die Teil-Repos sind Untermodule des Dach-Repos; jeder Commit des
 Dach-Repos hält damit eine genaue Kombination ihrer Stände fest. Ein
 abgestimmter Stand bekommt einen Tag und wird ein GitHub-Release.
 
+Eingerichtet sind `Q9-OS`, `Q9-QCC`, `Q9-Tools` und `Q9-Flux`. Sie folgen
+dem `main` ihrer Repos: Der Workflow `.github/workflows/update-submodules.yml`
+zieht sie stündlich (oder auf Anforderung) nach und committet nur, wenn sich
+eines bewegt hat. Einmal einrichten mit `git clone --recurse-submodules` und
+`git config submodule.recurse true`; danach nehmen `git pull` und
+`git checkout` die Untermodule mit (siehe `SRC/README_de.md`).
+
 Ins Repo kommen Quellen, die Ziel-Dateien unter `Q9/` und die Rezepte für
 Images. `DEVTOOLS/` entsteht beim Bauen. Fertige Images und SDK-Pakete je
 Entwicklungssystem hängen am Release; Anwender müssen nichts
