@@ -4,3 +4,14 @@
 
 # Local editor and system files
 .DS_Store
+
+# Output of the build and of the staging of the SDK files (macQCC and others)
+/macOS/
+/Linux/
+/Windows/
+/Q9/*/CMDS_XQCC/
+/Q9/*/CMDS_QCC/
+/Q9/*/LIBS/
+/Q9/*/SYS/qcc.conf
+/Q9/*/DEFS/QCC/*
+!/Q9/*/DEFS/QCC/README.md
