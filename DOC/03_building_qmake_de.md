@@ -123,3 +123,36 @@ Ein Aufruf mit Konfigurationsnamen (`q9env.sh AQQ`) setzt zusätzlich
 einer festen Einstellung im System vorgezogen, weil es mehrere SDK-Stände
 nebeneinander erlaubt und keine Administratorrechte braucht.
 
+
+## 3.5 Fremde Compiler: Wine und lokale Konfiguration (Entwurf)
+
+Der Compiler `X` (Microware XCC) ist ein Windows-Programm (`xcc.exe`). Ob es
+direkt oder über Wine läuft, soll die Konfiguration entscheiden, nicht der
+Aufrufer. Jeder Host-Baustein legt dazu ein Vorsatz-Kommando `WINE_RUN` fest, und
+der Compiler-Baustein setzt es vor den Aufruf:
+
+```
+[host: macOS ARM64]      WINE_RUN = arch -x86_64 wine    # x86-Programme über Rosetta
+[host: macOS X86_64]     WINE_RUN = wine
+[host: Linux X86_64]     WINE_RUN = wine
+[host: Windows X86_64]   WINE_RUN =                      # leer: .exe läuft direkt
+
+[target: XCC * *]        TARGET_CC = $(WINE_RUN) $(XCC_ROOT)/DOS/BIN/xcc.exe
+```
+
+Zwei Punkte:
+
+1. **Pfade.** Wine erwartet für die Argumente Windows-Pfade (zum Beispiel
+   `M:\...`). Das kann qmake nicht selbst umschreiben. Sauberer ist ein kleines
+   Wrapper-Script `q9xcc` im SDK: Es erkennt den Host, schaltet bei Bedarf Wine
+   vor und wandelt die Pfade um. `TARGET_CC` zeigt dann nur auf dieses Script.
+   Heute gibt es dafür schon Umgebungsvariablen in `tools/target_env.sh` von
+   Q9-QCC (`Q9_REF_WINE`, `Q9_REF_WINEPREFIX`, `Q9_REF_ARCH`, `Q9_REF_DRIVE`).
+2. **Lokale Werte.** Werkzeuge von Microware kommen nie ins Repo. Der Ort von
+   `xcc.exe` (`XCC_ROOT`), der Wine-Prefix und der Laufwerksbuchstabe sind
+   lokale Werte. Dafür liest qmake nach der SDK-Konfiguration eine lokale Datei,
+   zum Beispiel `~/.config/q9/qmake.local.conf`. In der Konfiguration im Repo
+   stehen nur die Struktur und der Platzhalter `$(XCC_ROOT)`.
+
+**Offen:** Die lokale Zusatzdatei und das Vorsatz-Kommando sind noch nicht in
+qmake umgesetzt; das Wrapper-Script `q9xcc` ist noch nicht geschrieben.

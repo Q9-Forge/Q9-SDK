@@ -59,3 +59,16 @@ own location), `PATH` (`DEVTOOLS/<system>/BIN`), `Q9_HOST` and `Q9_HOSTDIR`;
 `q9env.sh AQQ` also sets `Q9_CONFIG` and checks that the first letter matches
 the detected host.
 
+
+## Foreign compilers: Wine and local configuration (draft)
+
+Compiler `X` (Microware XCC) is a Windows program. Whether it runs directly or
+through Wine is decided by the configuration: each host block defines a prefix
+command `WINE_RUN` (`arch -x86_64 wine` on macOS ARM64, `wine` on macOS Intel and
+Linux x86_64, empty on Windows) and the compiler block puts it in front of the
+call: `TARGET_CC = $(WINE_RUN) $(XCC_ROOT)/DOS/BIN/xcc.exe`. Wine needs Windows
+paths for arguments, so a small wrapper script `q9xcc` should do the path
+conversion. Microware tools never enter the repository: their location
+(`XCC_ROOT`), the Wine prefix and the drive letter live in a local file that
+qmake reads after the SDK configuration, for example
+`~/.config/q9/qmake.local.conf`. Not implemented yet.
