@@ -64,7 +64,7 @@ Microware XCC/CC (68k only) stay local and never enter the repository.
 
 ## Repositories
 
-The umbrella repository `Q9-SDK` holds `DOC/`, `Q9/`, `DEVTOOLS/` and
+The umbrella repository `Q9SDK` holds `DOC/`, `Q9/`, `DEVTOOLS/` and
 `SRC/`. Every repository gets its own directory under `SRC/`, named like
 the repository (`Q9-OS`, `Q9-QCC`, `Q9-Tools`, `Q9-Boot`, `Q9-Flux`); no
 repository lies inside another, and the directories are empty in the

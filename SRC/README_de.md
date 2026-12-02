@@ -18,7 +18,7 @@ git-Submodul eingebunden.
 Einmal beim Klonen (der lokale Ordner heißt `Q9SDK`):
 
 ```sh
-git clone git@github.com:Q9-Forge/Q9-SDK.git Q9SDK
+git clone git@github.com:Q9-Forge/Q9SDK.git Q9SDK
 cd Q9SDK
 git submodule update --init
 git config submodule.recurse true
@@ -45,5 +45,5 @@ Commit; Arbeit in einem Untermodul deshalb vorher committen und pushen.
 
 Der Workflow `.github/workflows/update-submodules.yml` zieht jedes Untermodul
 stündlich auf das neueste `main` seines Repos nach und committet den neuen
-Stand ins `Q9-SDK`; im Reiter „Actions“ lässt er sich auch von Hand starten
+Stand ins `Q9SDK`; im Reiter „Actions“ lässt er sich auch von Hand starten
 („Run workflow“). Nach einem Merge muss niemand das SDK nachziehen.
