@@ -106,8 +106,17 @@ abgeleitet (`$(HOST_BIN)/qcc`), damit es nicht pro Host wiederholt wird.
 Die dreibuchstabigen Namen bleiben als Kurzname erhalten, damit bestehende
 `q9makefile`s weiterlaufen.
 
-**Offen:** Dafür muss qmake das Zusammensetzen, die Platzhalter und die
-Gültigkeitsprüfung lernen. Das ist nicht ganz einfach und noch nicht umgesetzt.
+**Stand:** qmake (Version 0.21, Q9-QCC) kann das schon: Die drei Buchstaben
+wählen Host, Compiler und Ziel aus den Tabellen `[letters: system]` und
+`[letters: compiler]`; qmake lädt die passenden Blöcke `[host: OS CPU]` und
+`[target: COMPILER OS CPU]` vom allgemeinen zum genauen. Ein Abschnitt mit dem Namen
+der Konfiguration (zum Beispiel `[AQQ]`) hat Vorrang, damit einzelne Konfigurationen
+ausdrücklich bleiben können. Mit `qmake -P NAME --dump-config` sieht man die
+ausgewerteten Werte. Die Datei `toolchains/qmake.blocks.conf` in Q9-QCC enthält
+20 der 23 Konfigurationen als Blöcke und liefert dieselben Werte wie `qmake.conf`
+(Test `tests/blocks_test.sh`); die Cross-Compiler-Profile `AXQ`, `LXQ` und `WXQ`
+weichen nur in den Host-Flags ab, die sie nicht benutzen. Noch **nicht** umgestellt:
+`Q9/SYS/qmake.conf` bleibt vorerst die ausdrückliche Fassung.
 
 ## 3.4 Umgebung (Entwurf)
 
