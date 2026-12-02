@@ -2,7 +2,7 @@
 
 German version (detailed): [03_building_qmake_de.md](03_building_qmake_de.md)
 
-Status: draft. Letters marked "proposal" are not decided yet.
+Status: draft; the letters in the tables are decided.
 
 ## Where qmake looks for its configuration
 
@@ -25,11 +25,11 @@ letter is used once and never reused.
 | `W` | Windows 11 | `WINDOWS_X86_64` |
 | `L` | Linux Debian x86_64 | `LINUX_X86_64` |
 | `R` | Raspberry OS 64 bit | `LINUX_ARM64` |
-| `H` | Raspberry OS 32 bit (proposal, today `R32`) | `LINUX_ARM32` |
+| `H` | Raspberry OS 32 bit (formerly `R32`) | `LINUX_ARM32` |
 | `Q` | Q9 on 68k | `Q9_68K` |
 | `P` | Q9 on x86 | `Q9_X86` |
-| `M` | Q9 on ARM64 (proposal) | `Q9_ARM64` |
-| `V` | Q9 on RISC-V (proposal) | `Q9_RISCV` |
+| `M` | Q9 on ARM64 (no configuration yet) | `Q9_ARM64` |
+| `V` | Q9 on RISC-V (`LQV`) | `Q9_RISCV` |
 
 Compiler (position 2): `C` clang, `G` gcc, `Q` QCC, `M` native compiler on Q9/68k, `X` cross
 compiler (68k only).
@@ -38,7 +38,7 @@ Examples: `ACA`, `ACI` (macOS ARM64 clang for Intel), `AQQ` (QCC for Q9/68k),
 `QQQ` (native on Q9/68k), `LQV` (Linux, QCC for Q9/RISC-V). A configuration
 exists only when it is listed in `qmake.conf`.
 
-Proposed renames: `R32` -> `HGH`, `LVR` -> `LQV`. Since 0.22 `qmake.conf` also holds the
+Renamed since 0.23: `R32` -> `HGH`, `LVR` -> `LQV`. Since 0.22 `qmake.conf` also holds the
 configurations used by the `q9makefile`s that were missing before (`ICI IQQ RQQ AQP LQP WQP
 PQP QQP AXQ LXQ WXQ QMQ`).
 

@@ -5,8 +5,7 @@ English version: [03_building_qmake.md](03_building_qmake.md)
 Dieses Kapitel beschreibt, wo qmake seine Konfiguration findet, wie die
 Konfigurationsnamen (die drei Buchstaben) aufgebaut sind und wie die
 Konfiguration später zusammengesetzt werden soll.
-**Stand: Entwurf. Die Buchstaben, die mit „Vorschlag“ markiert sind, sind noch
-nicht beschlossen.**
+**Stand: Entwurf; die Buchstaben der Tabellen sind beschlossen.**
 
 ## 3.1 Wo qmake die Konfiguration sucht
 
@@ -41,11 +40,11 @@ wiederverwendet.
 | `W` | Windows 11 (x86_64) | `WINDOWS_X86_64` | in Gebrauch |
 | `L` | Linux Debian (x86_64) | `LINUX_X86_64` | in Gebrauch |
 | `R` | Linux Raspberry OS, 64 Bit (ARM64) | `LINUX_ARM64` | in Gebrauch |
-| `H` | Linux Raspberry OS, 32 Bit (armhf) | `LINUX_ARM32` | Vorschlag (heute `R32`) |
+| `H` | Linux Raspberry OS, 32 Bit (armhf) | `LINUX_ARM32` | in Gebrauch (früher `R32`) |
 | `Q` | Q9 auf 68k | `Q9_68K` | in Gebrauch |
 | `P` | Q9 auf x86 | `Q9_X86` | in Gebrauch |
-| `M` | Q9 auf ARM64 | `Q9_ARM64` | Vorschlag |
-| `V` | Q9 auf RISC-V | `Q9_RISCV` | Vorschlag |
+| `M` | Q9 auf ARM64 | `Q9_ARM64` | beschlossen, noch ohne Konfiguration |
+| `V` | Q9 auf RISC-V | `Q9_RISCV` | in Gebrauch (`LQV`) |
 
 Der Buchstabe an Stelle 2 (Compiler) hat eine eigene Tabelle:
 
@@ -64,7 +63,7 @@ mit clang für macOS Intel (Cross); `AQQ` = macOS ARM64 mit QCC für Q9/68k;
 **Es gibt nicht jede mögliche Kombination.** Eine Konfiguration existiert nur,
 wenn sie in `qmake.conf` steht. Die Namen dort entstehen nach Bedarf.
 
-### Zu ändernde Namen (Vorschlag)
+### Umbenannte Namen (seit Version 0.23)
 
 | Heute | Neu | Grund |
 |---|---|---|
