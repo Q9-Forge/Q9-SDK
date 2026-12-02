@@ -38,8 +38,9 @@ Examples: `ACA`, `ACI` (macOS ARM64 clang for Intel), `AQQ` (QCC for Q9/68k),
 `QQQ` (native on Q9/68k), `LQV` (Linux, QCC for Q9/RISC-V). A configuration
 exists only when it is listed in `qmake.conf`.
 
-Proposed renames: `R32` -> `HGH`, `LVR` -> `LQV`. Names used in `q9makefile`s
-but missing in `qmake.conf`: `ICI IQQ RQQ AQP LQP WQP PQP QQP QMQ AXQ LXQ WXQ`.
+Proposed renames: `R32` -> `HGH`, `LVR` -> `LQV`. Since 0.21 `qmake.conf` also holds
+`ICI IQQ RQQ AQP LQP WQP PQP QQP`. `AXQ LXQ WXQ QMQ` (Microware XCC/CC) stay out of
+the repository; see `Q9/SYS/qmake.local.conf.example`.
 
 ## Planned structure (draft)
 

@@ -71,11 +71,17 @@ wenn sie in `qmake.conf` steht. Die Namen dort entstehen nach Bedarf.
 | `R32` | `HGH` | Folgt dem Schema; `H` = Raspberry OS 32 Bit. |
 | `LVR` | `LQV` | `R` war doppelt belegt (Raspberry und RISC-V); RISC-V bekommt `V`, der Compiler ist QCC. |
 
-### Namen, die in `q9makefile`s benutzt werden, aber in `qmake.conf` fehlen
+### Namen, die in `q9makefile`s benutzt werden
 
-`ICI`, `IQQ`, `RQQ`, `AQP`, `LQP`, `WQP`, `PQP`, `QQP`, `QMQ`, `AXQ`, `LXQ`,
-`WXQ`. Sie müssen als Sections eingetragen werden, sonst hat qmake keine
-Toolchain-Werte für sie.
+Acht davon standen nicht in `qmake.conf` und sind seit Version 0.21 eingetragen:
+`ICI`, `IQQ`, `RQQ`, `AQP`, `LQP`, `WQP`, `PQP`, `QQP`. Die Werte der
+x86-Ziele (`AQP`, `LQP`, `WQP`, `PQP`, `QQP`) sind aus den 68k-Profilen und den
+`q9makefile`s abgeleitet und noch zu prüfen, vor allem Ausgabeordner und
+Bibliotheken von `QQP`.
+
+Vier Namen gehören bewusst **nicht** ins Repo, weil sie Werkzeuge von Microware
+nutzen: `AXQ`, `LXQ`, `WXQ` (XCC) und `QMQ` (CC). Sie stehen als Beispiel mit
+Platzhaltern in `Q9/SYS/qmake.local.conf.example` und werden lokal gepflegt (siehe 3.5).
 
 ## 3.3 Geplante Struktur der Konfiguration (Entwurf)
 
