@@ -92,7 +92,7 @@ auf jedem Q9-System nativ übersetzt werden kann.
    `Q9/<CPU>/DEFS`. Ein doppelter Name bricht den Bau mit einer Meldung ab.
 4. **Nicht ins Image** kommen die Ordner `CMDS_BY`, die Werkzeuge der
    Entwicklungsrechner (`DEVTOOLS/` außer `Q9_<CPU>`) und Ergebnisse
-   fremder Compiler (Microware XCC und CC).
+   der anderen Compiler (Cross-Compiler `X`, nativer Compiler `M`).
 5. **Getrennte Ablage:** `Q9/<CPU>/CMDS` enthält die Programme des
    Systems (`dir`, `shell` …), `DEVTOOLS/Q9_<CPU>/CMDS` die
    Entwicklungswerkzeuge (`qcc`, `qmake` …). Der Image-Bau übernimmt beide.
@@ -158,8 +158,10 @@ Eine `qmake`-Konfiguration heißt `<System><Compiler><Ziel>`, zum Beispiel
 Datum, Edition, IDs, Parität und CRC gleich sein; eine Abweichung zeigt
 einen Fehler in einem Erzeuger.
 
-Vergleiche mit anderen Compilern (Microware XCC und CC, nur für 68k) laufen
-nur lokal; ihre Ergebnisse kommen weder ins Repo noch in diesen Baum.
+Vergleiche mit den anderen Compilern (Cross-Compiler `X` und nativer Compiler
+`M`, nur für 68k) laufen nur lokal; ihre Ergebnisse kommen weder ins Repo noch in
+diesen Baum. Ihre Konfigurationen stehen in `qmake.conf`, die Orte der Werkzeuge
+kommen aus der Umgebung (Kapitel 3).
 
 ## 2.8 Repos
 
