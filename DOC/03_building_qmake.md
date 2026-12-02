@@ -58,18 +58,34 @@ configuration (`[AQQ]`) still takes precedence. `qmake -P NAME --dump-config` pr
 resulting values. `toolchains/qmake.blocks.conf` (Q9-QCC) holds 20 of the 23 configurations as
 blocks with the same values as `qmake.conf`; `Q9/SYS/qmake.conf` stays the explicit file for now.
 
-## Environment (draft)
+## Setting up the environment
 
-`q9env.sh` (and a Windows counterpart) in the SDK root sets `Q9SDK` (from its
-own location), `PATH` (`DEVTOOLS/<system>/BIN`), `Q9_HOST` and `Q9_HOSTDIR`;
-`q9env.sh AQQ` also sets `Q9_CONFIG` and checks that the first letter matches
-the detected host.
+`q9env.sh` (macOS, Linux) and `q9env.ps1` (Windows PowerShell) in the SDK root set up the
+environment of the current shell; several SDK trees can be used side by side and no
+administrator rights are needed.
 
+```
+. ./q9env.sh            # sets Q9SDK, PATH, Q9_HOST, Q9_HOSTDIR
+. ./q9env.sh AQQ        # also Q9_CONFIG=AQQ (the first letter must match the host)
+. ./q9env.sh --list     # configurations of Q9/SYS/qmake.conf that start on this machine
+.\q9env.ps1 -Config WQQ # on Windows
+```
 
-## Cross compiler: Wine and environment (draft)
+`Q9SDK` comes from the place of the script. The system is detected with `uname` (macOS ARM64
+`A`, macOS Intel `I`, Linux x86_64 `L`, Linux ARM64 `R`, Linux 32 bit `H`, Windows `W`) and gives
+`Q9_HOST` and `Q9_HOSTDIR`. `PATH` gets `DEVTOOLS/<system>/BIN` (and the older output folder
+while it is still used). Compiler and target letters cannot be detected; they come with the
+configuration. Settings of one machine live in `~/.config/q9/env.sh` (Windows:
+`%USERPROFILE%\.config\q9\env.ps1`, not in any repository; `Q9_LOCAL_ENV` selects another
+file). Test: `tests/q9env_test.sh`.
 
-Each profile of the cross compiler (`X`) puts a prefix command `WINE_RUN` in front of
-the call (`arch -x86_64 wine` on macOS ARM64, `wine` on Linux, empty on Windows). The
-program and its directories come from the environment: `EXT_CC`, `EXT_DEFS`,
-`EXT_LIBS`. Wine needs Windows paths, so a small wrapper script should do the
-conversion (not written yet). `q9env.sh` should set the variables from a local file.
+## Cross compiler: Wine and environment
+
+The cross compiler (`X`) is a Windows program. `q9xcc` (Q9-QCC, `tools/`) starts it on macOS and
+Linux through `wine cmd /c` with the program folder first in `PATH` and converts the paths: an
+absolute Unix path below `EXT_ROOT` becomes `<EXT_DRIVE>:\...`, any other absolute path
+`Z:\...`, relative paths get backslashes; on macOS ARM64 `arch -x86_64` goes in front of Wine.
+On Windows the program runs directly. `qmake.conf` uses `q9xcc` as `TARGET_CC` of `AXQ` and
+`LXQ`. The locations (`EXT_CC`, `EXT_DEFS`, `EXT_LIBS`, `EXT_ROOT`, `EXT_DRIVE`, `WINE`,
+`WINEPREFIX`) are in the local file. `Q9XCC_DRYRUN=1` prints the command; `tools/q9xcc_test.sh`
+checks it.
