@@ -1,8 +1,8 @@
-# 2 Aufbau des Q9-SDK
+# 2 Aufbau des Q9SDK
 
 English version: [02_sdk_structure.md](02_sdk_structure.md)
 
-Dieses Kapitel beschreibt, wie das Q9-SDK aufgebaut ist, welche Teile es
+Dieses Kapitel beschreibt, wie das Q9SDK aufgebaut ist, welche Teile es
 enthält und nach welchen Regeln Dateien ihren Platz finden.
 **Stand: abgestimmter Entwurf; der Umbau der Repos steht noch aus.**
 
@@ -163,14 +163,14 @@ nur lokal; ihre Ergebnisse kommen weder ins Repo noch in diesen Baum.
 
 ## 2.8 Repos
 
-Das Dach-Repo `Q9-SDK` enthält `DOC/`, `Q9/`, `DEVTOOLS/` und `SRC/`.
+Das Dach-Repo `Q9SDK` enthält `DOC/`, `Q9/`, `DEVTOOLS/` und `SRC/`.
 Unter `SRC/` bekommt jedes Repo einen Ordner mit seinem Namen; kein Repo
 liegt in einem anderen. Die Ordner sind im Dach-Repo leer und werden beim
 Einrichten gefüllt.
 
 | Ort im SDK | Repo |
 |---|---|
-| `Q9SDK/` mit `DOC/`, `Q9/`, `DEVTOOLS/` | `Q9-SDK` (Dach-Repo) |
+| `Q9SDK/` mit `DOC/`, `Q9/`, `DEVTOOLS/` | `Q9SDK` (Dach-Repo) |
 | `SRC/Q9-OS/` | `Q9-OS` |
 | `SRC/Q9-QCC/` | `Q9-QCC` |
 | `SRC/Q9-Tools/` | `Q9-Tools` |
