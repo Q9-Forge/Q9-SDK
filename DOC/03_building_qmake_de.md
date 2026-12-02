@@ -54,8 +54,8 @@ Der Buchstabe an Stelle 2 (Compiler) hat eine eigene Tabelle:
 | `C` | clang | in Gebrauch |
 | `G` | gcc | in Gebrauch |
 | `Q` | QCC | in Gebrauch |
-| `M` | Microware CC (nativ auf Q9/68k) | in Gebrauch (nur lokal, nie im Repo) |
-| `X` | Microware XCC (Cross-Compiler, nur 68k) | in Gebrauch (nur lokal, nie im Repo) |
+| `M` | nativer Compiler (CC) auf Q9/68k | in Gebrauch |
+| `X` | Cross-Compiler (nur 68k) | in Gebrauch |
 
 Beispiele: `ACA` = macOS ARM64 mit clang für macOS ARM64; `ACI` = macOS ARM64
 mit clang für macOS Intel (Cross); `AQQ` = macOS ARM64 mit QCC für Q9/68k;
@@ -73,15 +73,11 @@ wenn sie in `qmake.conf` steht. Die Namen dort entstehen nach Bedarf.
 
 ### Namen, die in `q9makefile`s benutzt werden
 
-Acht davon standen nicht in `qmake.conf` und sind seit Version 0.21 eingetragen:
-`ICI`, `IQQ`, `RQQ`, `AQP`, `LQP`, `WQP`, `PQP`, `QQP`. Die Werte der
-x86-Ziele (`AQP`, `LQP`, `WQP`, `PQP`, `QQP`) sind aus den 68k-Profilen und den
-`q9makefile`s abgeleitet und noch zu prüfen, vor allem Ausgabeordner und
-Bibliotheken von `QQP`.
-
-Vier Namen gehören bewusst **nicht** ins Repo, weil sie Werkzeuge von Microware
-nutzen: `AXQ`, `LXQ`, `WXQ` (XCC) und `QMQ` (CC). Sie stehen als Beispiel mit
-Platzhaltern in `Q9/SYS/qmake.local.conf.example` und werden lokal gepflegt (siehe 3.5).
+Zwölf davon standen nicht in `qmake.conf` und sind jetzt eingetragen (Version 0.22):
+`ICI`, `IQQ`, `RQQ`, `AQP`, `LQP`, `WQP`, `PQP`, `QQP` sowie `AXQ`, `LXQ`, `WXQ`
+(Cross-Compiler) und `QMQ` (nativer Compiler). Die Werte der x86-Ziele (`AQP`,
+`LQP`, `WQP`, `PQP`, `QQP`) sind aus den 68k-Profilen und den `q9makefile`s
+abgeleitet und noch zu prüfen, vor allem Ausgabeordner und Bibliotheken von `QQP`.
 
 ## 3.3 Geplante Struktur der Konfiguration (Entwurf)
 
@@ -130,35 +126,19 @@ einer festen Einstellung im System vorgezogen, weil es mehrere SDK-Stände
 nebeneinander erlaubt und keine Administratorrechte braucht.
 
 
-## 3.5 Fremde Compiler: Wine und lokale Konfiguration (Entwurf)
+## 3.5 Cross-Compiler: Wine und Umgebung
 
-Der Compiler `X` (Microware XCC) ist ein Windows-Programm (`xcc.exe`). Ob es
-direkt oder über Wine läuft, soll die Konfiguration entscheiden, nicht der
-Aufrufer. Jeder Host-Baustein legt dazu ein Vorsatz-Kommando `WINE_RUN` fest, und
-der Compiler-Baustein setzt es vor den Aufruf:
+Der Cross-Compiler (`X`) ist ein Windows-Programm. Ob es direkt oder über Wine
+läuft, entscheidet die Konfiguration, nicht der Aufrufer: Jedes Profil setzt ein
+Vorsatz-Kommando `WINE_RUN` vor den Aufruf (`arch -x86_64 wine` auf macOS ARM64,
+`wine` auf Linux, leer auf Windows). Das Programm selbst und seine Verzeichnisse
+kommen aus der Umgebung der Maschine: `EXT_CC` (Programm), `EXT_DEFS` und
+`EXT_LIBS`. Im Repo stehen damit keine Pfade einer bestimmten Maschine.
 
-```
-[host: macOS ARM64]      WINE_RUN = arch -x86_64 wine    # x86-Programme über Rosetta
-[host: macOS X86_64]     WINE_RUN = wine
-[host: Linux X86_64]     WINE_RUN = wine
-[host: Windows X86_64]   WINE_RUN =                      # leer: .exe läuft direkt
+Wine erwartet für Argumente Windows-Pfade. Das kann qmake nicht selbst
+umschreiben; ein kleines Wrapper-Script soll das übernehmen. Heute geben die
+Variablen in `tools/target_env.sh` von Q9-QCC (`Q9_REF_WINE`,
+`Q9_REF_WINEPREFIX`, `Q9_REF_ARCH`, `Q9_REF_DRIVE`) die Vorlage.
 
-[target: XCC * *]        TARGET_CC = $(WINE_RUN) $(XCC_ROOT)/DOS/BIN/xcc.exe
-```
-
-Zwei Punkte:
-
-1. **Pfade.** Wine erwartet für die Argumente Windows-Pfade (zum Beispiel
-   `M:\...`). Das kann qmake nicht selbst umschreiben. Sauberer ist ein kleines
-   Wrapper-Script `q9xcc` im SDK: Es erkennt den Host, schaltet bei Bedarf Wine
-   vor und wandelt die Pfade um. `TARGET_CC` zeigt dann nur auf dieses Script.
-   Heute gibt es dafür schon Umgebungsvariablen in `tools/target_env.sh` von
-   Q9-QCC (`Q9_REF_WINE`, `Q9_REF_WINEPREFIX`, `Q9_REF_ARCH`, `Q9_REF_DRIVE`).
-2. **Lokale Werte.** Werkzeuge von Microware kommen nie ins Repo. Der Ort von
-   `xcc.exe` (`XCC_ROOT`), der Wine-Prefix und der Laufwerksbuchstabe sind
-   lokale Werte. Dafür liest qmake nach der SDK-Konfiguration eine lokale Datei,
-   zum Beispiel `~/.config/q9/qmake.local.conf`. In der Konfiguration im Repo
-   stehen nur die Struktur und der Platzhalter `$(XCC_ROOT)`.
-
-**Offen:** Die lokale Zusatzdatei und das Vorsatz-Kommando sind noch nicht in
-qmake umgesetzt; das Wrapper-Script `q9xcc` ist noch nicht geschrieben.
+**Offen:** Das Wrapper-Script ist noch nicht geschrieben. `q9env.sh` soll `EXT_CC`,
+`EXT_DEFS` und `EXT_LIBS` aus einer lokalen Datei setzen.

@@ -31,16 +31,16 @@ letter is used once and never reused.
 | `M` | Q9 on ARM64 (proposal) | `Q9_ARM64` |
 | `V` | Q9 on RISC-V (proposal) | `Q9_RISCV` |
 
-Compiler (position 2): `C` clang, `G` gcc, `Q` QCC, `M` Microware CC and `X`
-Microware XCC (the last two local only, never in the repository).
+Compiler (position 2): `C` clang, `G` gcc, `Q` QCC, `M` native compiler on Q9/68k, `X` cross
+compiler (68k only).
 
 Examples: `ACA`, `ACI` (macOS ARM64 clang for Intel), `AQQ` (QCC for Q9/68k),
 `QQQ` (native on Q9/68k), `LQV` (Linux, QCC for Q9/RISC-V). A configuration
 exists only when it is listed in `qmake.conf`.
 
-Proposed renames: `R32` -> `HGH`, `LVR` -> `LQV`. Since 0.21 `qmake.conf` also holds
-`ICI IQQ RQQ AQP LQP WQP PQP QQP`. `AXQ LXQ WXQ QMQ` (Microware XCC/CC) stay out of
-the repository; see `Q9/SYS/qmake.local.conf.example`.
+Proposed renames: `R32` -> `HGH`, `LVR` -> `LQV`. Since 0.22 `qmake.conf` also holds the
+configurations used by the `q9makefile`s that were missing before (`ICI IQQ RQQ AQP LQP WQP
+PQP QQP AXQ LXQ WXQ QMQ`).
 
 ## Planned structure (draft)
 
@@ -61,15 +61,10 @@ own location), `PATH` (`DEVTOOLS/<system>/BIN`), `Q9_HOST` and `Q9_HOSTDIR`;
 the detected host.
 
 
-## Foreign compilers: Wine and local configuration (draft)
+## Cross compiler: Wine and environment (draft)
 
-Compiler `X` (Microware XCC) is a Windows program. Whether it runs directly or
-through Wine is decided by the configuration: each host block defines a prefix
-command `WINE_RUN` (`arch -x86_64 wine` on macOS ARM64, `wine` on macOS Intel and
-Linux x86_64, empty on Windows) and the compiler block puts it in front of the
-call: `TARGET_CC = $(WINE_RUN) $(XCC_ROOT)/DOS/BIN/xcc.exe`. Wine needs Windows
-paths for arguments, so a small wrapper script `q9xcc` should do the path
-conversion. Microware tools never enter the repository: their location
-(`XCC_ROOT`), the Wine prefix and the drive letter live in a local file that
-qmake reads after the SDK configuration, for example
-`~/.config/q9/qmake.local.conf`. Not implemented yet.
+Each profile of the cross compiler (`X`) puts a prefix command `WINE_RUN` in front of
+the call (`arch -x86_64 wine` on macOS ARM64, `wine` on Linux, empty on Windows). The
+program and its directories come from the environment: `EXT_CC`, `EXT_DEFS`,
+`EXT_LIBS`. Wine needs Windows paths, so a small wrapper script should do the
+conversion (not written yet). `q9env.sh` should set the variables from a local file.
