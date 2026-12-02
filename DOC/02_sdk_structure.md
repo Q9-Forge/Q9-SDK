@@ -40,7 +40,7 @@ Q9SDK/                          root, known through the environment variable Q9S
    One image profile: every image also gets the Q9 tools from
    `DEVTOOLS/Q9_<CPU>` (QCC, qmake …).
 4. Never in an image: `CMDS_BY`, host tools (`DEVTOOLS/` except
-   `Q9_<CPU>`), output of foreign compilers (Microware XCC/CC).
+   `Q9_<CPU>`), output of the other compilers (cross compiler `X`, native compiler `M`).
    `Q9/<CPU>/CMDS` holds system programs, `DEVTOOLS/Q9_<CPU>/CMDS` the
    development tools.
 5. Ports hold makefiles that build from `SRC/`, plus only board-specific
@@ -60,7 +60,10 @@ QCC, target Q9/x86. One configuration file for all: `Q9/SYS/qmake.conf`
 
 Every producer writes to `Q9/<CPU>/CMDS_BY/<config>/`; all QCC results must
 be equal except date, edition, IDs, parity and CRC. Comparisons with
-Microware XCC/CC (68k only) stay local and never enter the repository.
+the other compilers (cross compiler `X` and native compiler `M`, 68k only) run
+locally; their results never enter the repository or this tree. Their
+configurations are in `qmake.conf`, the tool locations come from the
+environment (chapter 3).
 
 ## Repositories
 
