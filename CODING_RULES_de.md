@@ -50,6 +50,19 @@ Ein Beispiel steht in der englischen Fassung.
 - Offsets in Datensätze sind Namen oder Strukturfelder, nie `ptr + 0x14`.
 - Bauen mit Warnungen als Fehler (`-Wall -Wextra -Werror` oder die
   Entsprechung des jeweiligen Compilers).
+- Datentypen in Code, der auf mehr als einer CPU läuft (68k, x86, ARM64):
+  - Ein Wert, dessen Größe außerhalb des Programms festliegt, hat einen Typ fester Breite.
+    Das gilt für Platten- und Modulformate, Partitionstabellen, Protokolle sowie Kernel- und
+    Systemstrukturen.
+  - Neuer Code verwendet die Namen aus `<stdint.h>` (`uint8_t`, `int16_t`, `uint32_t`,
+    `uint64_t` …), die clang und QCC gemeinsam haben. Systemschnittstellen behalten ihre festen
+    Namen aus `types.h` (`u_int32`, `int32` …).
+  - Größen und Zählungen im Speicher sind `size_t`. Eine Ganzzahl, die einen Zeiger aufnimmt,
+    ist `intptr_t` oder `uintptr_t`.
+  - `long` wird nie für gespeicherte oder übertragene Daten verwendet. Es hat auf 68k und x86
+    32 Bit, auf ARM64 64 Bit (LP64).
+  - Werte fester Breite werden mit den Makros aus `<inttypes.h>` (`PRIu32` …) ausgegeben oder
+    mit einer Umwandlung in den Typ, den das Format erwartet.
 - x86-Module: keine globalen Variablen (veränderliche Daten nur im statischen
   Speicher des Moduls), nur verschiebbarer Code; der Build bricht ab, wenn er
   absolute Relokationen oder GOT-Einträge findet.

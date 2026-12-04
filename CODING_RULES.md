@@ -74,6 +74,18 @@ Example:
 - Offsets into records are names or structure fields, never `ptr + 0x14`.
 - Build with all warnings as errors (`-Wall -Wextra -Werror` or the
   equivalent of the compiler used).
+- Data types for code that runs on more than one CPU (68k, x86, ARM64):
+  - A value whose size is fixed outside the program has a type of fixed width. This covers
+    disk and module formats, partition tables, protocols, and kernel and system structures.
+  - New code uses the `<stdint.h>` names (`uint8_t`, `int16_t`, `uint32_t`, `uint64_t` …),
+    which clang and QCC share. System interfaces keep their fixed names from `types.h`
+    (`u_int32`, `int32` …).
+  - Sizes and counts in memory are `size_t`. An integer that holds a pointer is `intptr_t` or
+    `uintptr_t`.
+  - `long` is never used for stored or transmitted data. It has 32 bits on 68k and x86 and
+    64 bits on ARM64 (LP64).
+  - Fixed-width values are printed with the `<inttypes.h>` macros (`PRIu32` …) or with a
+    cast to the type the format expects.
 - x86 modules: no global variables (all mutable state lives in the static
   storage of the module), position-independent code only; the build stops
   when it finds absolute relocations or GOT entries.
