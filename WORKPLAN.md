@@ -1,17 +1,17 @@
-# Q9-Forge work list
+# Workplan
 
-Pending work for all repositories. When done, replace ⬜ with ✅.
-
-German version: [WORKPLAN_de.md](WORKPLAN_de.md)
-
-## Rules
+## General
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
 | ✅ | Fixed-width types in CODING_RULES | Ada | Q9SDK #17 |
 | ✅ | No `long`, layout rules for external formats | Ada | Q9SDK #18 |
+| ⬜ | Line ends in files: decide LF or CR | Andreas |  |
+| ⬜ | C library: `assert.h`, `_os_setcrc`, `_os_gs_fdaddr`, `_os_getime`, `sethostname` | Ada |  |
+| ⬜ | Network: RPC client (phase E) | Ada |  |
+| ⬜ | Start and function test of all tools as a script in the repository | Ada |  |
 
-## ARM64: together with Boisy
+## ARM64
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
@@ -23,35 +23,28 @@ German version: [WORKPLAN_de.md](WORKPLAN_de.md)
 | ⬜ | Packager: accept 128-bit literal loads (reloc 299) | Boisy |  |
 | ⬜ | Check `MODULE_FORMAT.md`/`ABI.md` against the loader and the linkers | Ada |  |
 | ⬜ | Q9-Flux and `q9boot.elf` supply memory ranges for the new kernel | Ada |  |
-
-## ARM64: QCC to LP64/AAPCS64
-
-| ✓ | Task | Who | PR |
-|:-:|---|---|---|
 | ✅ | Mixed QCC/clang ABI test (baseline 5 of 38) | Ada | Q9-QCC #58 |
-| ⬜ | `long` = 8 bytes, structure layout (bugs 24, 27) | Ada |  |
-| ⬜ | `long long`/`double` in registers (bugs 27, 32) | Ada |  |
-| ⬜ | Extend narrow parameters, signed `char`/`short` (bugs 15, 36) | Ada |  |
-| ⬜ | Structures by value (bug 22) | Ada |  |
-| ⬜ | Variadic calls (bug 33) | Ada |  |
-| ⬜ | Initialized pointers (bugs 34, 35) | Ada |  |
+| ⬜ | QCC: `long` = 8 bytes, structure layout (bugs 24, 27) | Ada |  |
+| ⬜ | QCC: `long long`/`double` in registers (bugs 27, 32) | Ada |  |
+| ⬜ | QCC: extend narrow parameters, signed `char`/`short` (bugs 15, 36) | Ada |  |
+| ⬜ | QCC: structures by value (bug 22) | Ada |  |
+| ⬜ | QCC: variadic calls (bug 33) | Ada |  |
+| ⬜ | QCC: initialized pointers (bugs 34, 35) | Ada |  |
 | ⬜ | Rebuild the library and the native compiler image | Ada |  |
 | ⬜ | Link the clang tools against the library, remove the port runtime | Ada / Boisy |  |
 
-## 68k
+## 68K
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
 | ⬜ | Memory use of the tools (`qr68k` 42 MB → runs on the Q9) | Ada |  |
 | ⬜ | Decide the open calling-convention questions (`tc_` prefix, `static`, fallback mode) | Andreas |  |
 | ⬜ | One calling convention, remove the adapters | Ada |  |
+| ⬜ | Tools red/yellow: `events`, `mdir`/`devs`/`procs`, `mbr`, `ident`, MEDIA `-?` | Ada |  |
 
-## Smaller items
+## x86
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
-| ⬜ | Line ends in files: decide LF or CR | Andreas |  |
-| ⬜ | C library: `assert.h`, `_os_setcrc`, `_os_gs_fdaddr`, `_os_getime`, `sethostname` | Ada |  |
-| ⬜ | Network: RPC client (phase E) | Ada |  |
-| ⬜ | Tools red/yellow: `events`, `mdir`/`devs`/`procs`, `mbr`, `ident`, MEDIA `-?` | Ada |  |
-| ⬜ | Start and function test of all tools as a script in the repository | Ada |  |
+| ⬜ | Make the x86 library build | Ada |  |
+| ⬜ | math, env, errno, dir also for x86 | Ada |  |
