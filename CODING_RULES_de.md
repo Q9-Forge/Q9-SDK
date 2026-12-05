@@ -59,10 +59,30 @@ Ein Beispiel steht in der englischen Fassung.
     Namen aus `types.h` (`u_int32`, `int32` …).
   - Größen und Zählungen im Speicher sind `size_t`. Eine Ganzzahl, die einen Zeiger aufnimmt,
     ist `intptr_t` oder `uintptr_t`.
-  - `long` wird nie für gespeicherte oder übertragene Daten verwendet. Es hat auf 68k und x86
-    32 Bit, auf ARM64 64 Bit (LP64).
+  - `long` und `unsigned long` werden gar nicht verwendet, weder für Daten noch im Programm.
+    Sie haben auf 68k und x86 32 Bit, auf ARM64 64 Bit (LP64). Stattdessen `int32_t` oder
+    `int64_t`. Einzige Ausnahme ist eine Bibliotheksschnittstelle, die `long` vorschreibt
+    (`ftell`, `strtol` …); ihr Wert wird sofort in einen Typ fester Breite umgewandelt.
+  - Ein Wert mit festem Wertebereich bekommt auch im Programm einen Typ fester Breite, zum
+    Beispiel Zähler, Offsets und Bitmasken.
+  - `int` bleibt erlaubt für Schleifenzähler, kleine Werte und Rückgabecodes. Es hat auf allen
+    drei CPUs 32 Bit, und Bibliotheksfunktionen wie `printf` erwarten es.
   - Werte fester Breite werden mit den Makros aus `<inttypes.h>` (`PRIu32` …) ausgegeben oder
     mit einer Umwandlung in den Typ, den das Format erwartet.
+- Eine Struktur, die ein externes Format festlegt (auf Platte, im Modul, in der Übertragung,
+  zwischen Kernel und Benutzercode), legt auch ihr Layout fest. Felder fester Breite allein
+  garantieren noch kein gleiches Layout auf jeder CPU und mit jedem Compiler:
+  - Der Kommentar der Struktur nennt die Byte-Reihenfolge des Formats (Big-Endian oder
+    Little-Endian). Code auf einer CPU mit der anderen Byte-Reihenfolge wandelt jedes Feld
+    ausdrücklich um.
+  - Jedes Feld liegt auf einem Offset, der ein Vielfaches seiner eigenen Größe ist. Ein Feld,
+    das das Format anders platziert, ist ein Byte-Feld und wird mit Hilfsfunktionen gelesen und
+    geschrieben.
+  - Jede Lücke ist ein ausdrückliches Füllfeld (`pad0`, `pad1` …), auch am Ende der Struktur,
+    sodass kein Compiler selbst auffüllen muss. Compilerspezifisches Packen (`#pragma pack`,
+    `__attribute__((packed))`) wird nicht verwendet.
+  - Die Größe der Struktur und der Offset jedes Feldes werden mit `_Static_assert`, `sizeof`
+    und `offsetof` geprüft.
 - x86-Module: keine globalen Variablen (veränderliche Daten nur im statischen
   Speicher des Moduls), nur verschiebbarer Code; der Build bricht ab, wenn er
   absolute Relokationen oder GOT-Einträge findet.

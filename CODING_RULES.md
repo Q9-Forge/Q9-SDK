@@ -82,10 +82,28 @@ Example:
     (`u_int32`, `int32` …).
   - Sizes and counts in memory are `size_t`. An integer that holds a pointer is `intptr_t` or
     `uintptr_t`.
-  - `long` is never used for stored or transmitted data. It has 32 bits on 68k and x86 and
-    64 bits on ARM64 (LP64).
+  - `long` and `unsigned long` are not used at all, neither for data nor inside the program.
+    They have 32 bits on 68k and x86 and 64 bits on ARM64 (LP64). Use `int32_t` or `int64_t`
+    instead. The only exception is a library interface that prescribes `long` (`ftell`,
+    `strtol` …); its value is converted to a fixed-width type right away.
+  - A value with a fixed range gets a fixed-width type also inside the program, for example
+    counters, offsets and bit masks.
+  - `int` stays allowed for loop counters, small values and return codes. It has 32 bits on
+    all three CPUs, and library functions such as `printf` expect it.
   - Fixed-width values are printed with the `<inttypes.h>` macros (`PRIu32` …) or with a
     cast to the type the format expects.
+- A structure that defines an external format (on disk, in a module, on the wire, between
+  kernel and user code) also fixes its layout. Fixed-width members alone do not guarantee the
+  same layout on every CPU and compiler:
+  - The comment of the structure states the byte order of the format (big-endian or
+    little-endian). Code on a CPU with the other byte order converts every field explicitly.
+  - Every member sits at an offset that is a multiple of its own size. A field that the format
+    places elsewhere is a byte array and is read and written with helper functions.
+  - Every gap is an explicit padding field (`pad0`, `pad1` …), also at the end of the
+    structure, so that no compiler has to insert padding. Compiler-specific packing
+    (`#pragma pack`, `__attribute__((packed))`) is not used.
+  - The size of the structure and the offset of every field are checked with
+    `_Static_assert`, `sizeof` and `offsetof`.
 - x86 modules: no global variables (all mutable state lives in the static
   storage of the module), position-independent code only; the build stops
   when it finds absolute relocations or GOT entries.
