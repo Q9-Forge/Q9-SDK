@@ -15,7 +15,6 @@
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
-| ⬜ | Give access to `DrPitre/Q9-OS` and `DrPitre/Q9-Tools` | Boisy |  |
 | ⬜ | Bring the kernel branch `work/pi400-native` onto `main` (keep #70–#74) |  |  |
 | ⬜ | Kernel: link accounting | Boisy |  |
 | ⬜ | Kernel: exit does not release explicit links (after the common base) |  |  |
