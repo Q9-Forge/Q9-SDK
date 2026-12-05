@@ -15,7 +15,7 @@
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
-| ⬜ | Reply mail to Boisy | Andreas |  |
+| ✅ | Reply mail to Boisy | Andreas |  |
 | ⬜ | Give access to `DrPitre/Q9-OS` and `DrPitre/Q9-Tools` | Boisy |  |
 | ⬜ | Bring the kernel branch `work/pi400-native` onto `main` (keep #70–#74) | Boisy |  |
 | ⬜ | Kernel: link accounting | Boisy |  |
