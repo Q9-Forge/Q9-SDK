@@ -8,14 +8,13 @@
 | ✅ | No `long`, layout rules for external formats | afoe | Q9SDK #18 |
 | ⬜ | Line ends in files: decide LF or CR | afoe |  |
 | ⬜ | C library: `assert.h`, `_os_setcrc`, `_os_gs_fdaddr`, `_os_getime`, `sethostname` | afoe |  |
-| ⬜ | Network: RPC client (phase E) | afoe |  |
+| ⬜ | Network: RPC client (phase E) |  |  |
 | ⬜ | Start and function test of all tools as a script in the repository | afoe |  |
 
 ## ARM64
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
-| ✅ | Reply mail to Boisy | afoe |  |
 | ⬜ | Give access to `DrPitre/Q9-OS` and `DrPitre/Q9-Tools` | Boisy |  |
 | ⬜ | Bring the kernel branch `work/pi400-native` onto `main` (keep #70–#74) |  |  |
 | ⬜ | Kernel: link accounting | Boisy |  |
@@ -46,5 +45,5 @@
 
 | ✓ | Task | Who | PR |
 |:-:|---|---|---|
-| ⬜ | Make the x86 library build | afoe |  |
-| ⬜ | math, env, errno, dir also for x86 | afoe |  |
+| ⬜ | Make the x86 library build |  |  |
+| ⬜ | math, env, errno, dir also for x86 |  |  |
