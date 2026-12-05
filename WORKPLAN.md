@@ -9,7 +9,7 @@
 | ⬜ | Line ends in files: decide LF or CR | afoe |  |
 | ⬜ | C library: `assert.h`, `_os_setcrc`, `_os_gs_fdaddr`, `_os_getime`, `sethostname` | afoe |  |
 | ⬜ | Network: RPC client (phase E) |  |  |
-| ⬜ | Start and function test of all tools as a script in the repository | afoe |  |
+| ⬜ | Start and function test of all tools as a script in the repository |  |  |
 
 ## ARM64
 
@@ -28,7 +28,7 @@
 | ⬜ | QCC: structures by value (bug 22) | afoe |  |
 | ⬜ | QCC: variadic calls (bug 33) | afoe |  |
 | ⬜ | QCC: initialized pointers (bugs 34, 35) | afoe |  |
-| ⬜ | Rebuild the library and the native compiler image | afoe |  |
+| ⬜ | Rebuild the library and the native compiler image |  |  |
 | ⬜ | Link the clang tools against the library, remove the port runtime |  |  |
 
 ## 68K
