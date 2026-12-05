@@ -86,6 +86,18 @@ Example:
     64 bits on ARM64 (LP64).
   - Fixed-width values are printed with the `<inttypes.h>` macros (`PRIu32` …) or with a
     cast to the type the format expects.
+- A structure that defines an external format (on disk, in a module, on the wire, between
+  kernel and user code) also fixes its layout. Fixed-width members alone do not guarantee the
+  same layout on every CPU and compiler:
+  - The comment of the structure states the byte order of the format (big-endian or
+    little-endian). Code on a CPU with the other byte order converts every field explicitly.
+  - Every member sits at an offset that is a multiple of its own size. A field that the format
+    places elsewhere is a byte array and is read and written with helper functions.
+  - Every gap is an explicit padding field (`pad0`, `pad1` …), also at the end of the
+    structure, so that no compiler has to insert padding. Compiler-specific packing
+    (`#pragma pack`, `__attribute__((packed))`) is not used.
+  - The size of the structure and the offset of every field are checked with
+    `_Static_assert`, `sizeof` and `offsetof`.
 - x86 modules: no global variables (all mutable state lives in the static
   storage of the module), position-independent code only; the build stops
   when it finds absolute relocations or GOT entries.
