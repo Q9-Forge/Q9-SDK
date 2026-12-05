@@ -23,7 +23,7 @@ English version: [WORKPLAN.md](WORKPLAN.md)
 
 ## ARM64: QCC auf LP64/AAPCS64
 
-- [ ] Gemischter ABI-Test QCC/clang (heute 5 von 38) — Ada — Q9-QCC #58
+- [x] Gemischter ABI-Test QCC/clang (Ausgangsstand 5 von 38) — Ada — Q9-QCC #58
 - [ ] `long` = 8 Byte, Struktur-Layout (Bugs 24, 27) — Ada
 - [ ] `long long`/`double` in Registern (Bugs 27, 32) — Ada
 - [ ] Schmale Parameter erweitern, `char`/`short` mit Vorzeichen (Bugs 15, 36) — Ada

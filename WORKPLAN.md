@@ -23,7 +23,7 @@ German version: [WORKPLAN_de.md](WORKPLAN_de.md)
 
 ## ARM64: QCC to LP64/AAPCS64
 
-- [ ] Mixed QCC/clang ABI test (today 5 of 38) — Ada — Q9-QCC #58
+- [x] Mixed QCC/clang ABI test (baseline 5 of 38) — Ada — Q9-QCC #58
 - [ ] `long` = 8 bytes, structure layout (bugs 24, 27) — Ada
 - [ ] `long long`/`double` in registers (bugs 27, 32) — Ada
 - [ ] Extend narrow parameters, signed `char`/`short` (bugs 15, 36) — Ada
