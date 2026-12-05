@@ -17,11 +17,11 @@
 |:-:|---|---|---|
 | ✅ | Reply mail to Boisy | afoe |  |
 | ⬜ | Give access to `DrPitre/Q9-OS` and `DrPitre/Q9-Tools` | Boisy |  |
-| ⬜ | Bring the kernel branch `work/pi400-native` onto `main` (keep #70–#74) | Boisy |  |
+| ⬜ | Bring the kernel branch `work/pi400-native` onto `main` (keep #70–#74) |  |  |
 | ⬜ | Kernel: link accounting | Boisy |  |
-| ⬜ | Kernel: exit does not release explicit links (after the common base) | Boisy |  |
-| ⬜ | Packager: accept 128-bit literal loads (reloc 299) | Boisy |  |
-| ⬜ | Check `MODULE_FORMAT.md`/`ABI.md` against the loader and the linkers | afoe |  |
+| ⬜ | Kernel: exit does not release explicit links (after the common base) |  |  |
+| ⬜ | Packager: accept 128-bit literal loads (reloc 299) |  |  |
+| ⬜ | Check `MODULE_FORMAT.md`/`ABI.md` against the loader and the linkers |  |  |
 | ⬜ | Q9-Flux and `q9boot.elf` supply memory ranges for the new kernel | afoe |  |
 | ✅ | Mixed QCC/clang ABI test (baseline 5 of 38) | afoe | Q9-QCC #58 |
 | ⬜ | QCC: `long` = 8 bytes, structure layout (bugs 24, 27) | afoe |  |
@@ -31,7 +31,7 @@
 | ⬜ | QCC: variadic calls (bug 33) | afoe |  |
 | ⬜ | QCC: initialized pointers (bugs 34, 35) | afoe |  |
 | ⬜ | Rebuild the library and the native compiler image | afoe |  |
-| ⬜ | Link the clang tools against the library, remove the port runtime | afoe / Boisy |  |
+| ⬜ | Link the clang tools against the library, remove the port runtime |  |  |
 
 ## 68K
 
